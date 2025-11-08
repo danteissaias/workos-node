@@ -2144,6 +2144,28 @@ describe('UserManagement', () => {
     });
   });
 
+  describe('createAuthorizationCode', () => {
+    it('sends a Create Authorization Code request', async () => {
+      fetchOnce({
+        authorization_code: 'authorization_code_123',
+      });
+
+      const response = await workos.userManagement.createAuthorizationCode({
+        refreshToken: 'refresh_token_123',
+        codeChallenge: 'code_challenge_abc',
+      });
+
+      expect(fetchURL()).toContain('/user_management/authorization_codes');
+      expect(fetchBody()).toEqual({
+        refresh_token: 'refresh_token_123',
+        code_challenge: 'code_challenge_abc',
+      });
+      expect(response).toEqual({
+        code: 'authorization_code_123',
+      });
+    });
+  });
+
   describe('getAuthorizationUrl', () => {
     describe('with a screenHint', () => {
       it('generates an authorize url with a screenHint', () => {

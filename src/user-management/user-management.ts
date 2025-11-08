@@ -22,6 +22,9 @@ import {
   AuthenticateWithTotpOptions,
   AuthenticationResponse,
   AuthenticationResponseResponse,
+  AuthorizationCode,
+  AuthorizationCodeResponse,
+  CreateAuthorizationCodeOptions,
   CreateMagicAuthOptions,
   CreatePasswordResetOptions,
   CreateUserOptions,
@@ -46,6 +49,7 @@ import {
   SerializedAuthenticateWithPasswordOptions,
   SerializedAuthenticateWithRefreshTokenOptions,
   SerializedAuthenticateWithTotpOptions,
+  SerializedCreateAuthorizationCodeOptions,
   SerializedCreateMagicAuthOptions,
   SerializedCreatePasswordResetOptions,
   SerializedCreateUserOptions,
@@ -118,6 +122,7 @@ import {
 } from './interfaces/update-organization-membership-options.interface';
 import {
   deserializeAuthenticationResponse,
+  deserializeAuthorizationCode,
   deserializeEmailVerification,
   deserializeFactorWithSecrets,
   deserializeMagicAuth,
@@ -130,6 +135,7 @@ import {
   serializeAuthenticateWithPasswordOptions,
   serializeAuthenticateWithRefreshTokenOptions,
   serializeAuthenticateWithTotpOptions,
+  serializeCreateAuthorizationCodeOptions,
   serializeCreateMagicAuthOptions,
   serializeCreatePasswordResetOptions,
   serializeCreateUserOptions,
@@ -1062,6 +1068,20 @@ export class UserManagement {
       '/user_management/sessions/revoke',
       serializeRevokeSessionOptions(payload),
     );
+  }
+
+  async createAuthorizationCode(
+    options: CreateAuthorizationCodeOptions,
+  ): Promise<AuthorizationCode> {
+    const { data } = await this.workos.post<
+      AuthorizationCodeResponse,
+      SerializedCreateAuthorizationCodeOptions
+    >(
+      '/user_management/authorization_codes',
+      serializeCreateAuthorizationCodeOptions(options),
+    );
+
+    return deserializeAuthorizationCode(data);
   }
 
   getAuthorizationUrl({
